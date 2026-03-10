@@ -1,0 +1,52 @@
+body{
+background:#f8f9fa;
+}
+
+.navbar-brand{
+font-size:1.5rem;
+}
+
+footer{
+font-size:0.9rem;
+}
+
+/* Chef Special Carousel */
+.chef-carousel{
+margin-top:40px;
+}
+
+.carousel-row{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:30px;
+}
+
+.food-card{
+width:220px;
+background:white;
+border-radius:15px;
+padding:10px;
+text-align:center;
+transition:all 0.4s ease;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.food-card img{
+border-radius:10px;
+}
+
+/* CENTER CARD */
+
+.food-card.center{
+transform:scale(1.15);
+z-index:2;
+}
+
+/* SIDE CARDS */
+
+.food-card.side{
+opacity:0.6;
+transform:scale(0.9);
+z-index:1;
+}
