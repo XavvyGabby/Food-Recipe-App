@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-5">{{ recipe.name }}</h2>
+
+
+<div class="rank-container">
+
+{% for r in ranked_recipes %}
+
+<div class="rank-card rank-{{ r.rank }}">
+
+<img src="{{ r.image.url }}">
+
+<h4>{{ r.name }}</h4>
+
+<p>Chef: {{ r.chef }}</p>
+
+<p>⭐ {{ r.rating }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h3>Ingredients</h3>
+
+<p>{{ recipe.ingredients }}</p>
+
+</div>
+
+<div class="col-md-6">
+
+<h3>Instructions</h3>
+
+<p>{{ recipe.instructions }}</p>
+
+</div>
+
+</div>
+
+{% endblock %}

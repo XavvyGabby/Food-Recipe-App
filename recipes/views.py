@@ -1,4 +1,10 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
+from recipes.models import Recipe
 # Create your views here.
 def home(request):
-    return render(request, 'home.html')
+
+    recipes = Recipe.objects.all()
+
+    return render(request, "home.html", {
+        "recipes": recipes
+    }) 

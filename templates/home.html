@@ -2,152 +2,122 @@
 
 {% block content %}
 
-<!-- Chef's of the Month -->
+<section class="recipe-showcase">
 
-<section class="chef-carousel text-center">
+<h2 class="text-center mb-4">Recipes of the Month</h2>
 
-<h2 class="mb-4">Chef's of the Month:</h2>
+<div class="carousel-wrapper">
 
-<div id="foodCarousel" class="carousel slide" data-bs-ride="carousel">
+<button class="arrow left" onclick="moveCarousel(-1)">&#8592;</button>
 
-<div class="carousel-inner">
+<div class="carousel-track">
 
-<!-- Slide 1 -->
-<div class="carousel-item active">
+{% for recipe in recipes %}
 
-<div class="carousel-row">
+<div class="carousel-card"
+     data-name="{{ recipe.name }}"
+     data-chef="{{ recipe.chef }}"
+     data-ingredients="{{ recipe.ingredients }}"
+     data-instructions="{{ recipe.instructions }}"
+     data-image="{{ recipe.image.url }}">
 
-<div class="food-card side">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Spaghetti Carbonara</h5>
-<p>Chef Mario</p>
-<p>⭐⭐⭐⭐⭐</p>
-</div>
-
-<div class="food-card center">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Beef Wellington</h5>
-<p>Chef Gordon</p>
-<p>⭐⭐⭐⭐⭐</p>
-</div>
-
-<div class="food-card side">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Sushi Deluxe</h5>
-<p>Chef Sato</p>
-<p>⭐⭐⭐⭐</p>
-</div>
+<img src="{{ recipe.image.url }}">
 
 </div>
+
+{% endfor %}
+
+</div>
+
+<button class="arrow right" onclick="moveCarousel(1)">&#8594;</button>
 
 </div>
 
 
-<!-- Slide 2 -->
-<div class="carousel-item">
+<!-- Recipe Information -->
 
-<div class="carousel-row">
+<div class="recipe-info mt-5">
 
-<div class="food-card side">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Chicken Alfredo</h5>
-<p>Chef Luca</p>
-<p>⭐⭐⭐⭐</p>
-</div>
+<h3 id="recipe-name"></h3>
+<p id="recipe-chef"></p>
 
-<div class="food-card center">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Grilled Salmon</h5>
-<p>Chef Anna</p>
-<p>⭐⭐⭐⭐⭐</p>
-</div>
+<h5>Ingredients</h5>
+<p id="recipe-ingredients"></p>
 
-<div class="food-card side">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Ramen Bowl</h5>
-<p>Chef Kenji</p>
-<p>⭐⭐⭐⭐⭐</p>
-</div>
-
-</div>
-
-</div>
-
-
-<!-- Slide 3 -->
-<div class="carousel-item">
-
-<div class="carousel-row">
-
-<div class="food-card side">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Steak Plate</h5>
-<p>Chef Alex</p>
-<p>⭐⭐⭐⭐</p>
-</div>
-
-<div class="food-card center">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Seafood Paella</h5>
-<p>Chef Carlos</p>
-<p>⭐⭐⭐⭐⭐</p>
-</div>
-
-<div class="food-card side">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Pad Thai</h5>
-<p>Chef Noi</p>
-<p>⭐⭐⭐⭐</p>
-</div>
-
-</div>
-
-</div>
-
-
-<!-- Slide 4 -->
-<div class="carousel-item">
-
-<div class="carousel-row">
-
-<div class="food-card side">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Butter Chicken</h5>
-<p>Chef Raj</p>
-<p>⭐⭐⭐⭐⭐</p>
-</div>
-
-<div class="food-card center">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>BBQ Ribs</h5>
-<p>Chef Mike</p>
-<p>⭐⭐⭐⭐</p>
-</div>
-
-<div class="food-card side">
-<img src="/static/images/HaruUraraPlaceholder.jpg" class="img-fluid">
-<h5>Tacos Supreme</h5>
-<p>Chef Diego</p>
-<p>⭐⭐⭐⭐⭐</p>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<button class="carousel-control-prev" type="button" data-bs-target="#foodCarousel" data-bs-slide="prev">
-<span class="carousel-control-prev-icon"></span>
-</button>
-
-<button class="carousel-control-next" type="button" data-bs-target="#foodCarousel" data-bs-slide="next">
-<span class="carousel-control-next-icon"></span>
-</button>
+<h5>Instructions</h5>
+<p id="recipe-instructions"></p>
 
 </div>
 
 </section>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+let currentIndex = 0
+const cards = document.querySelectorAll(".carousel-card")
+
+function updateCarousel(){
+
+cards.forEach(card=>{
+card.className = "carousel-card"
+})
+
+cards.forEach((card,i)=>{
+
+let offset = i - currentIndex
+
+if(offset === 0){
+card.classList.add("card-center")
+}
+else if(offset === -1){
+card.classList.add("card-left")
+}
+else if(offset === 1){
+card.classList.add("card-right")
+}
+else if(offset === -2){
+card.classList.add("card-left-far")
+}
+else if(offset === 2){
+card.classList.add("card-right-far")
+}
+else{
+card.classList.add("card-hidden")
+}
+
+})
+
+const active = cards[currentIndex]
+
+document.getElementById("recipe-name").innerText = active.dataset.name
+document.getElementById("recipe-chef").innerText = "Chef: " + active.dataset.chef
+document.getElementById("recipe-ingredients").innerText = active.dataset.ingredients
+document.getElementById("recipe-instructions").innerText = active.dataset.instructions
+
+}
+
+window.moveCarousel = function(direction){
+
+currentIndex += direction
+
+if(currentIndex < 0){
+currentIndex = cards.length - 1
+}
+
+if(currentIndex >= cards.length){
+currentIndex = 0
+}
+
+updateCarousel()
+
+}
+
+updateCarousel()
+
+})
+
+</script>
 
 {% endblock %}

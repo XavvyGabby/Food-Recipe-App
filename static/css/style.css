@@ -1,5 +1,5 @@
 body{
-background:#f8f9fa;
+background:#ffffff;
 }
 
 .navbar-brand{
@@ -10,43 +10,115 @@ footer{
 font-size:0.9rem;
 }
 
-/* Chef Special Carousel */
-.chef-carousel{
+/* Recipe Showcase Carousel */
+.recipe-showcase{
+text-align:center;
+margin-top:60px;
+}
+
+.carousel-wrapper{
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
 margin-top:40px;
 }
 
-.carousel-row{
-display:flex;
-justify-content:center;
+.carousel-track{
+/*display:flex;
 align-items:center;
+justify-content:center;
 gap:30px;
+overflow:hidden;*/
+position: relative;
+width: 1100px; /* 3 cards * 240px + 2 gaps * 30px */
+height: 300px; /* same as card height */
 }
 
-.food-card{
-width:220px;
+.carousel-card {
+    width: 240px;
+    height: 280px;
+    flex: 0 0 240px; /* <-- this forces fixed width */
+    position: absolute;
+    overflow: hidden;
+    border-radius: 15px;
+
+    opacity: 0.5;
+    transform: scale(0.8);
+    transition: all 0.5s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.carousel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /*display: block;*/
+}
+
+.carousel-card.active{
+opacity:1;
+transform:scale(1.2);
+z-index:3;
+}
+
+.arrow{
+background:none;
+border:none;
+font-size:30px;
+cursor:pointer;
+padding:20px;
+}
+
+.recipe-info{
+max-width:700px;
+margin:auto;
+text-align:left;
 background:white;
-border-radius:15px;
-padding:10px;
-text-align:center;
-transition:all 0.4s ease;
-box-shadow:0 5px 15px rgba(0,0,0,0.2);
-}
-
-.food-card img{
+padding:30px;
 border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+.carousel-track {
+    height: 300px; /* same as card height */
 }
 
-/* CENTER CARD */
-
-.food-card.center{
-transform:scale(1.15);
-z-index:2;
+.card-center{
+left:50%;
+transform:translateX(-50%) scale(1.2);
+z-index:5;
+opacity:1;
 }
 
-/* SIDE CARDS */
+.card-left{
+left:25%;
+transform:translateX(-50%) scale(0.9);
+opacity:0.7;
+z-index:3;
+}
 
-.food-card.side{
-opacity:0.6;
-transform:scale(0.9);
+.card-right{
+left:75%;
+transform:translateX(-50%) scale(0.9);
+opacity:0.7;
+z-index:3;
+}
+
+.card-left-far{
+left:5%;
+transform:scale(0.7);
+opacity:0.4;
 z-index:1;
+}
+
+.card-right-far{
+left:95%;
+transform:translateX(-100%) scale(0.7);
+opacity:0.4;
+z-index:1;
+}
+
+.card-hidden{
+opacity:0;
+pointer-events:none;
 }
