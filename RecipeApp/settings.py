@@ -124,3 +124,7 @@ STATICFILES_DIRS = [
 #read media files
 MEDIA_URL = '/media/'   
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Login redirect
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'home'

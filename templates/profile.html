@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ user.username }}'s Profile</h2>
+
+<hr>
+
+<a href="{% url 'add_recipe' %}" class="btn btn-success">
+Add Recipe
+</a>
+
+<hr>
+
+<h3>Your Recipes</h3>
+
+{% for recipe in user_recipes %}
+
+<div>
+
+<h4>{{ recipe.name }}</h4>
+
+<a href="{% url 'recipe_detail' recipe.id %}">
+View
+</a>
+
+<a href="{% url 'delete_recipe' recipe.id %}">
+Delete
+</a>
+
+</div>
+
+{% empty %}
+
+<p>You haven't posted any recipes yet.</p>
+
+{% endfor %}
+
+<hr>
+
+<h3>Saved Recipes</h3>
+
+{% for recipe in saved_recipes %}
+
+<div>
+
+<h4>{{ recipe.name }}</h4>
+
+<a href="{% url 'recipe_detail' recipe.id %}">
+View
+</a>
+
+</div>
+
+{% empty %}
+
+<p>No bookmarked recipes yet.</p>
+
+{% endfor %}
+
+{% endblock %}

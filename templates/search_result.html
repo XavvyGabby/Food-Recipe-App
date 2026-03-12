@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">
+Search Results for "{{ query }}"
+</h2>
+
+<hr>
+
+<!-- If recipes exist -->
+{% if recipes %}
+
+<div class="row">
+
+{% for recipe in recipes %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow-sm h-100">
+
+<!-- Recipe image -->
+<img src="{{ recipe.image.url }}" class="card-img-top" style="height:200px; object-fit:cover;">
+
+<div class="card-body">
+
+<!-- Recipe name -->
+<h5 class="card-title">{{ recipe.name }}</h5>
+
+<!-- Chef name -->
+<p class="card-text">
+Chef: {{ recipe.chef }}
+</p>
+
+<!-- Button to open full recipe -->
+<a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-primary">
+
+View Recipe
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<!-- If no recipes found -->
+<p class="text-center mt-4">
+
+No recipes found for "{{ query }}".
+
+</p>
+
+{% endif %}
+
+{% endblock %}
