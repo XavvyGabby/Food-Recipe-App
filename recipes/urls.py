@@ -1,6 +1,8 @@
 from django.urls import path
 from . import views
 
+
+
 urlpatterns = [
     path('', views.home, name='home'),
 
@@ -28,6 +30,19 @@ urlpatterns = [
 
     # Delete recipe
     path("delete-recipe/<int:recipe_id>/", views.delete_recipe, name="delete_recipe"),
+
+    #Recipe detail page
+    path("recipe/<int:recipe_id>/", views.recipe_detail, name="recipe_detail"),
+
+    # Category pages (Breakfast, Lunch, Dinner, Health, Holidays)
+    path(
+    "category/<str:category_name>/",
+    views.category_recipes,
+    name="category_recipes"
+    ),
+
+    
+
 
 
 ]

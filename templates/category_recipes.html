@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Category title -->
+    <p class="text-center text-muted">
+
+        Browse delicious {{ category|title }} recipes from our community.
+
+    </p>
+
+    <hr>
+
+    {% if recipes %}
+
+    <div class="row">
+
+        {% for recipe in recipes %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100 shadow-sm">
+
+                <!-- Check if recipe has an image -->
+                {% if recipe.image %}
+
+                <img
+                    src="{{ recipe.image.url }}"
+                    class="card-img-top"
+                    style="height:220px; object-fit:cover;"
+                >
+
+                {% endif %}
+
+                <div class="card-body">
+
+                    <!-- Recipe name -->
+                    <h5 class="card-title">
+
+                        {{ recipe.name }}
+
+                    </h5>
+
+                    <!-- Author -->
+                    <p class="text-muted">
+
+                        Chef: {{ recipe.author }}
+
+                    </p>
+
+                    <!-- Small preview -->
+                    <p class="card-text">
+
+                        {{ recipe.ingredients|truncatewords:10 }}
+
+                    </p>
+
+                </div>
+
+                <div class="card-footer bg-white border-0">
+
+                    <!-- Link to full recipe -->
+                    <a
+                        href="{% url 'recipe_detail' recipe.id %}"
+                        class="btn btn-primary w-100"
+                    >
+
+                        View Recipe
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <!-- If no recipes exist in this category -->
+    <div class="text-center mt-5">
+
+        <h4>No recipes in this category yet.</h4>
+
+        <p class="text-muted">
+
+            Be the first to add one!
+
+        </p>
+
+        <a href="{% url 'add_recipe' %}" class="btn btn-success">
+
+            Add Recipe
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

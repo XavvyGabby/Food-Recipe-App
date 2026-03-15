@@ -35,11 +35,8 @@ urlpatterns = [
     ),
 
     # LOGOUT PAGE
-    path(
-        'logout/',
-        auth_views.LogoutView.as_view(next_page='home'),
-        name='logout'
-    ),
+    path("", include("recipes.urls")),
+    path("logout/", auth_views.LogoutView.as_view(next_page="home"), name="logout"),
 
    
 ]

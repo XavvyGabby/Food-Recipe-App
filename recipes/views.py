@@ -5,6 +5,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from .models import Recipe
+
 # Create your views here.
 def home(request):
 
@@ -74,11 +75,12 @@ def search_recipes(request):
 
     if query:
 
-        # search title, ingredients, instructions
+        # search recipe name, ingredients, instructions and chef username
         recipes = Recipe.objects.filter(
-            Q(title__icontains=query) |
+            Q(name__icontains=query) |
             Q(ingredients__icontains=query) |
-            Q(instructions__icontains=query)
+            Q(instructions__icontains=query) |
+            Q(author__username__icontains=query)
         )
 
     return render(
@@ -152,3 +154,42 @@ def delete_recipe(request, recipe_id):
         recipe.delete()
 
     return redirect("profile")
+
+# Recipe detail page appeared in urls.py but not in views.py, so I added it here. It shows the details of a single recipe and whether the user has bookmarked it or not.
+def recipe_detail(request, recipe_id):
+
+    # get the recipe or return 404
+    recipe = get_object_or_404(Recipe, id=recipe_id)
+
+    # check if user has bookmarked this recipe
+    is_bookmarked = False
+    if request.user.is_authenticated:
+        is_bookmarked = request.user in recipe.bookmarked_by.all()
+
+    return render(
+        request,
+        "recipe_detail.html",
+        {
+            "recipe": recipe,
+            "is_bookmarked": is_bookmarked
+        }
+    )
+
+# Category page view
+def category_recipes(request, category_name):
+
+    """
+    Displays recipes that belong to a specific category.
+    The category_name comes from the URL.
+    """
+
+    recipes = Recipe.objects.filter(category=category_name)
+
+    return render(
+        request,
+        "category_recipes.html",
+        {
+            "recipes": recipes,
+            "category": category_name
+        }
+    )

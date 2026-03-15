@@ -2,8 +2,20 @@
 
 {% block content %}
 
+
+{% if query %}
+
 <h2 class="text-center mb-4">
 Search Results for "{{ query }}"
+</h2>
+
+{% else %}
+
+<h2 class="text-center mb-4">
+Search Recipes
+</h2>
+
+{% endif %}
 </h2>
 
 <hr>
@@ -29,7 +41,7 @@ Search Results for "{{ query }}"
 
 <!-- Chef name -->
 <p class="card-text">
-Chef: {{ recipe.chef }}
+Chef: {{ recipe.author.username }}
 </p>
 
 <!-- Button to open full recipe -->

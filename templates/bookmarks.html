@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Page title -->
+    <h2 class="text-center mb-4">
+        My Bookmarked Recipes ⭐
+    </h2>
+
+    <hr>
+
+    <!-- If the user has saved recipes -->
+    {% if recipes %}
+
+    <div class="row">
+
+        <!-- Loop through each bookmarked recipe -->
+        {% for recipe in recipes %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100 shadow-sm">
+
+                <!-- Recipe image -->
+                <!-- Check if the recipe actually has an image before trying to display it -->
+                    {% if recipe.image %}
+
+                    <img 
+                        src="{{ recipe.image.url }}" 
+                        class="card-img-top"
+                        style="height:220px; object-fit:cover;"
+                    >
+
+                    {% else %}
+
+                        <!-- Fallback image if no picture was uploaded -->
+                    <img 
+                        src="/static/images/HaruUraraPlaceholder.jpg"
+                        class="card-img-top"
+                        style="height:220px; object-fit:cover;"
+                    >
+
+                    {% endif %}
+
+                <div class="card-body">
+
+                    <!-- Recipe name -->
+                    <h5 class="card-title">
+                        {{ recipe.name }}
+                    </h5>
+
+                    <!-- Chef / Author -->
+                    <p class="card-text text-muted">
+                        Chef: {{ recipe.author }}
+                    </p>
+
+                    <!-- Category -->
+                    <span class="badge bg-success">
+                        {{ recipe.get_category_display }}
+                    </span>
+
+                </div>
+
+                <div class="card-footer bg-white border-0">
+
+                    <!-- Button to open full recipe -->
+                    <a 
+                        href="{% url 'recipe_detail' recipe.id %}" 
+                        class="btn btn-primary w-100"
+                    >
+                        View Recipe
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <!-- If user has no bookmarks -->
+    <div class="text-center mt-5">
+
+        <h4>No bookmarked recipes yet.</h4>
+
+        <p class="text-muted">
+            Start exploring and save recipes you like!
+        </p>
+
+        <!-- Button returning user to homepage -->
+        <a href="{% url 'home' %}" class="btn btn-success">
+            Browse Recipes
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
