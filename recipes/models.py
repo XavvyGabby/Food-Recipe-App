@@ -6,7 +6,7 @@ class Recipe(models.Model):
     name = models.CharField(max_length=200)
 
     # image for the recipe
-    image = models.ImageField(upload_to='recipes/')
+    image = models.ImageField(upload_to='recipes/', blank=True, null=True)
 
     # ingredients list
     ingredients = models.TextField()
@@ -20,19 +20,47 @@ class Recipe(models.Model):
         on_delete=models.CASCADE
     )
 
-    # category choices
+     # CATEGORY GROUPS
     CATEGORY_CHOICES = [
-        ('breakfast', 'Breakfast'),
-        ('lunch', 'Lunch'),
-        ('dinner', 'Dinner'),
-        ('health', 'Health & Diet'),
-        ('holiday', 'Holidays'),
+
+        ("Daily Recipes", "Daily Recipes"),
+        ("Health & Diet", "Health & Diet"),
+        ("Holidays", "Holidays"),
+
     ]
+
+    # SUBCATEGORIES
+    SUBCATEGORY_CHOICES = [
+
+        # Daily
+        ("Breakfast", "Breakfast"),
+        ("Lunch", "Lunch"),
+        ("Dinner", "Dinner"),
+        ("Dessert", "Dessert"),
+        ("Drinks", "Drinks"),
+
+        # Health
+        ("Keto", "Keto"),
+        ("Vegetarian", "Vegetarian"),
+
+        # Holidays
+        ("Mothers Day", "Mother's Day"),
+        ("New Year", "New Year"),
+
+    ]
+
+
 
     # where the recipe will appear on the site
     category = models.CharField(
-        max_length=20,
+        max_length=50,
         choices=CATEGORY_CHOICES
+    )
+
+    # subcategory
+    subcategory = models.CharField(
+        max_length=50,
+        choices=SUBCATEGORY_CHOICES
     )
 
     # bookmark system

@@ -14,5 +14,15 @@ class RecipeForm(forms.ModelForm):
             'image',
             'ingredients',
             'instructions',
-            'category'
+            'category',
+            'subcategory'
         ]
+
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control'}),
+            'image': forms.ClearableFileInput(attrs={'class': 'form-control-file'}),
+            'ingredients': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
+            'instructions': forms.Textarea(attrs={'class': 'form-control', 'rows': 6}),
+            'category': forms.Select(attrs={'class': 'form-control'}),
+            'subcategory': forms.Select(attrs={'class': 'form-control'}),
+        }

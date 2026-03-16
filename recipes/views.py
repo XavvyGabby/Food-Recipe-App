@@ -142,6 +142,40 @@ def add_recipe(request):
         {"form": form}
     )
 
+# Edit recipe
+@login_required
+def edit_recipe(request, recipe_id):
+
+    # get the recipe or show 404
+    recipe = get_object_or_404(Recipe, id=recipe_id)
+
+    # security check: only the author can edit
+    if recipe.author != request.user:
+        return redirect("profile")
+
+    if request.method == "POST":
+
+        # populate form with existing recipe
+        form = RecipeForm(request.POST, request.FILES, instance=recipe)
+
+        if form.is_valid():
+
+            # save the updated recipe
+            form.save()
+
+            return redirect("recipe_detail", recipe_id=recipe.id)
+
+    else:
+
+        # load existing data into form
+        form = RecipeForm(instance=recipe)
+
+    return render(
+        request,
+        "edit_recipe.html",
+        {"form": form}
+    )
+
 # Delete recipe
 @login_required
 def delete_recipe(request, recipe_id):
@@ -193,3 +227,89 @@ def category_recipes(request, category_name):
             "category": category_name
         }
     )
+
+# Daily Recipes
+def breakfast_recipes(request):
+
+    recipes = Recipe.objects.filter(category="Breakfast")
+
+    return render(request, "recipe_category.html", {
+        "title": "Breakfast Recipes",
+        "recipes": recipes
+    })
+
+def lunch_recipes(request):
+
+    recipes = Recipe.objects.filter(category="Lunch")
+
+    return render(request, "recipe_category.html", {
+        "title": "Lunch Recipes",
+        "recipes": recipes
+    })
+
+def dinner_recipes(request):
+    recipes = Recipe.objects.filter(category="Dinner")
+
+    return render(request, "recipe_category.html", {
+        "title": "Dinner Recipes",
+        "recipes": recipes
+    })
+
+def dessert_recipes(request):
+
+    recipes = Recipe.objects.filter(category="Dessert")
+
+    return render(request, "recipe_category.html", {
+        "title": "Dessert Recipes",
+        "recipes": recipes
+    })
+
+
+def drink_recipes(request):
+
+    recipes = Recipe.objects.filter(category="Drinks")
+
+    return render(request, "recipe_category.html", {
+        "title": "Drink Recipes",
+        "recipes": recipes
+    })
+
+# health & diet recipes
+def keto_recipes(request):
+
+    recipes = Recipe.objects.filter(category="Keto")
+
+    return render(request, "recipe_category.html", {
+        "title": "Keto Recipes",
+        "recipes": recipes
+    })
+
+
+def vegetarian_recipes(request):
+
+    recipes = Recipe.objects.filter(category="Vegetarian")
+
+    return render(request, "recipe_category.html", {
+        "title": "Vegetarian Recipes",
+        "recipes": recipes
+    })
+
+# holiday recipes
+def mothers_day_recipes(request):
+
+    recipes = Recipe.objects.filter(category="Mothers Day")
+
+    return render(request, "recipe_category.html", {
+        "title": "Mother's Day Recipes",
+        "recipes": recipes
+    })
+
+
+def new_year_recipes(request):
+
+    recipes = Recipe.objects.filter(category="New Year")
+
+    return render(request, "recipe_category.html", {
+        "title": "New Year Recipes",
+        "recipes": recipes
+    })

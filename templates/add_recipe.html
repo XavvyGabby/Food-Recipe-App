@@ -2,20 +2,78 @@
 
 {% block content %}
 
+<div class="container mt-5">
+
 <h2>Add New Recipe</h2>
+
+<hr>
 
 <form method="POST" enctype="multipart/form-data">
 
 {% csrf_token %}
 
-{{ form.as_p }}
+<div class="mb-3">
 
-<button type="submit" class="btn btn-primary">
+<label class="form-label">Recipe Name</label>
+
+{{ form.name }}
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Recipe Image</label>
+
+{{ form.image }}
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Ingredients</label>
+
+{{ form.ingredients }}
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Cooking Directions</label>
+
+{{ form.instructions }}
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Category</label>
+
+{{ form.category }}
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Subcategory</label>
+
+{{ form.subcategory }}
+
+</div>
+
+<button type="submit" class="btn btn-success">
 
 Submit Recipe
 
 </button>
 
+<a href="{% url 'profile' %}" class="btn btn-secondary">
+
+Cancel
+
+</a>
+
 </form>
+
+</div>
 
 {% endblock %}
