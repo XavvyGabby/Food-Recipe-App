@@ -2,57 +2,112 @@
 
 {% block content %}
 
-{% if user.is_authenticated %}
+<div class="container mt-5">
 
-<a href="{% url 'toggle_bookmark' recipe.id %}">
-    ⭐ Bookmark
-</a>
+    <!-- ⭐ Bookmark Button -->
+    {% if user.is_authenticated %}
+    <div class="mb-3 text-end">
+        <a href="{% url 'toggle_bookmark' recipe.id %}" 
+            class="btn {% if is_bookmarked %}btn-warning{% else %}btn-outline-warning{% endif %}">
 
-{% endif %}
+                {% if is_bookmarked %}
+                    ★ Bookmarked
+                {% else %}
+                    ☆ Bookmark
+                {% endif %}
 
-<h2 class="text-center mb-5">{{ recipe.name }}</h2>
-
-
-<div class="rank-container">
-
-{% for r in ranked_recipes %}
-
-<div class="rank-card rank-{{ r.rank }}">
-
-<img src="{{ r.image.url }}">
-
-<h4>{{ r.name }}</h4>
-
-<p>Chef: {{ r.chef }}</p>
-
-<p>⭐ {{ r.rating }}</p>
-
-</div>
-
-{% endfor %}
-
-</div>
+        </a>
+    </div>
+    {% endif %}
 
 
-<hr>
+    <!-- 🍽️ Recipe Title -->
+    <h2 class="text-center mb-4">{{ recipe.name }}</h2>
 
-<div class="row">
 
-<div class="col-md-6">
+    <!-- 🖼️ Recipe Image -->
+    {% if recipe.image %}
+    <div class="text-center mb-4">
+        <img src="{{ recipe.image.url }}" class="img-fluid rounded" style="max-height: 400px;">
+    </div>
+    {% endif %}
 
-<h3>Ingredients</h3>
 
-<p>{{ recipe.ingredients }}</p>
+    <!-- 👨‍🍳 Author + Category Info -->
+    <div class="text-center mb-4">
+        <p>
+            <strong>Chef:</strong> {{ recipe.author.username }} |
+            <strong>Category:</strong> {{ recipe.category }} →
+            {{ recipe.subcategory }}
+        </p>
+    </div>
 
-</div>
 
-<div class="col-md-6">
+    <hr>
 
-<h3>Instructions</h3>
 
-<p>{{ recipe.instructions }}</p>
+    <!-- 🧾 Ingredients + Instructions -->
+    <div class="row">
 
-</div>
+        <!-- 🥕 Ingredients -->
+        <div class="col-md-6">
+            <h4>Ingredients</h4>
+
+            <!-- Split ingredients into lines -->
+            <ul>
+                {% for item in recipe.ingredients.splitlines %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+
+        <!-- 🔥 Instructions -->
+        <div class="col-md-6">
+            <h4>Instructions</h4>
+
+            <!-- Step-by-step instructions -->
+            <ol>
+                {% for step in recipe.instructions.splitlines %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </div>
+
+    </div>
+
+
+    <hr>
+
+
+    <!-- 🏆 Optional: Ranked Recipes Section -->
+    {% if ranked_recipes %}
+    <h3 class="mt-5">Top Recipes</h3>
+
+    <div class="row">
+
+        {% for r in ranked_recipes %}
+        <div class="col-md-4 mb-4">
+
+            <div class="card text-center">
+
+                {% if r.image %}
+                <img src="{{ r.image.url }}" class="card-img-top">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5>{{ r.name }}</h5>
+                    <p>Chef: {{ r.author.username }}</p>
+                    <p>⭐ {{ r.rating }}</p>
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+    {% endif %}
 
 </div>
 

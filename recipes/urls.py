@@ -6,20 +6,7 @@ from . import views
 urlpatterns = [
     path('', views.home, name='home'),
 
-    # Daily recipes
-    path("recipes/breakfast/", views.breakfast_recipes, name="breakfast_recipes"),
-    path("recipes/lunch/", views.lunch_recipes, name="lunch_recipes"),
-    path("recipes/dinner/", views.dinner_recipes, name="dinner_recipes"),
-    path("recipes/dessert/", views.dessert_recipes, name="dessert_recipes"),
-    path("recipes/drinks/", views.drink_recipes, name="drink_recipes"),
-
-    # Health & Diet
-    path("recipes/keto/", views.keto_recipes, name="keto_recipes"),
-    path("recipes/vegetarian/", views.vegetarian_recipes, name="vegetarian_recipes"),
-
-    # Holiday recipes
-    path("recipes/mothers-day/", views.mothers_day_recipes, name="mothers_day_recipes"),
-    path("recipes/new-year/", views.new_year_recipes, name="new_year_recipes"),
+    path("category/<str:subcategory>/", views.category_recipes, name="category_recipes"),
 
 
     # Register page

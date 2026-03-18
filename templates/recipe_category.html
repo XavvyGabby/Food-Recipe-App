@@ -16,17 +16,21 @@
 
 <div class="card">
 
-<div class="card-body">
+    {% if recipe.image %}
+    <img src="{{ recipe.image.url }}" class="card-img-top recipe-img" alt="{{ recipe.name }}">
+    {% endif %}
 
-<h5>{{ recipe.name }}</h5>
+    <div class="card-body">
 
-<p>By {{ recipe.author.username }}</p>
+        <h5>{{ recipe.name }}</h5>
 
-<a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-primary">
-View Recipe
-</a>
+        <p>By {{ recipe.author.username }}</p>
 
-</div>
+        <a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-primary">
+            View Recipe
+        </a>
+
+    </div>
 
 </div>
 

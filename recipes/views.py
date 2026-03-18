@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from recipes.forms import RecipeForm
 from recipes.models import Recipe
@@ -38,19 +39,22 @@ def register(request):
 @login_required
 def toggle_bookmark(request, recipe_id):
 
-    # get recipe
     recipe = get_object_or_404(Recipe, id=recipe_id)
 
-    # check if user already bookmarked
+    # toggle bookmark
     if request.user in recipe.bookmarked_by.all():
 
-        # remove bookmark
         recipe.bookmarked_by.remove(request.user)
+
+        # show message when removed
+        messages.success(request, "❌ Removed from bookmarks.")
 
     else:
 
-        # add bookmark
         recipe.bookmarked_by.add(request.user)
+
+        # show message when added
+        messages.success(request, "✅ Recipe bookmarked!")
 
     return redirect("recipe_detail", recipe_id=recipe.id)
 
@@ -189,49 +193,37 @@ def delete_recipe(request, recipe_id):
 
     return redirect("profile")
 
-# Recipe detail page appeared in urls.py but not in views.py, so I added it here. It shows the details of a single recipe and whether the user has bookmarked it or not.
+# Recipe detail page if bookmarked or not
 def recipe_detail(request, recipe_id):
-
-    # get the recipe or return 404
     recipe = get_object_or_404(Recipe, id=recipe_id)
 
-    # check if user has bookmarked this recipe
     is_bookmarked = False
+
     if request.user.is_authenticated:
         is_bookmarked = request.user in recipe.bookmarked_by.all()
 
-    return render(
-        request,
-        "recipe_detail.html",
-        {
-            "recipe": recipe,
-            "is_bookmarked": is_bookmarked
-        }
-    )
+    return render(request, "recipe_detail.html", {
+        "recipe": recipe,
+        "is_bookmarked": is_bookmarked,
+    })
 
 # Category page view
-def category_recipes(request, category_name):
+def category_recipes(request, subcategory):
 
-    """
-    Displays recipes that belong to a specific category.
-    The category_name comes from the URL.
-    """
+    # Convert URL slug to proper format
+    formatted_subcategory = subcategory.replace("-", " ").title()
 
-    recipes = Recipe.objects.filter(category=category_name)
+    recipes = Recipe.objects.filter(subcategory=formatted_subcategory)
 
-    return render(
-        request,
-        "category_recipes.html",
-        {
-            "recipes": recipes,
-            "category": category_name
-        }
-    )
+    return render(request, "recipe_category.html", {
+        "title": f"{formatted_subcategory} Recipes",
+        "recipes": recipes
+    })
 
 # Daily Recipes
 def breakfast_recipes(request):
 
-    recipes = Recipe.objects.filter(category="Breakfast")
+    recipes = Recipe.objects.filter(subcategory="Breakfast")
 
     return render(request, "recipe_category.html", {
         "title": "Breakfast Recipes",
@@ -240,7 +232,7 @@ def breakfast_recipes(request):
 
 def lunch_recipes(request):
 
-    recipes = Recipe.objects.filter(category="Lunch")
+    recipes = Recipe.objects.filter(subcategory="Lunch")
 
     return render(request, "recipe_category.html", {
         "title": "Lunch Recipes",
@@ -248,7 +240,7 @@ def lunch_recipes(request):
     })
 
 def dinner_recipes(request):
-    recipes = Recipe.objects.filter(category="Dinner")
+    recipes = Recipe.objects.filter(subcategory="Dinner")
 
     return render(request, "recipe_category.html", {
         "title": "Dinner Recipes",
@@ -257,7 +249,7 @@ def dinner_recipes(request):
 
 def dessert_recipes(request):
 
-    recipes = Recipe.objects.filter(category="Dessert")
+    recipes = Recipe.objects.filter(subcategory="Dessert")
 
     return render(request, "recipe_category.html", {
         "title": "Dessert Recipes",
@@ -267,7 +259,7 @@ def dessert_recipes(request):
 
 def drink_recipes(request):
 
-    recipes = Recipe.objects.filter(category="Drinks")
+    recipes = Recipe.objects.filter(subcategory="Drinks")
 
     return render(request, "recipe_category.html", {
         "title": "Drink Recipes",
@@ -277,7 +269,7 @@ def drink_recipes(request):
 # health & diet recipes
 def keto_recipes(request):
 
-    recipes = Recipe.objects.filter(category="Keto")
+    recipes = Recipe.objects.filter(subcategory="Keto")
 
     return render(request, "recipe_category.html", {
         "title": "Keto Recipes",
@@ -287,7 +279,7 @@ def keto_recipes(request):
 
 def vegetarian_recipes(request):
 
-    recipes = Recipe.objects.filter(category="Vegetarian")
+    recipes = Recipe.objects.filter(subcategory="Vegetarian")
 
     return render(request, "recipe_category.html", {
         "title": "Vegetarian Recipes",
@@ -297,7 +289,7 @@ def vegetarian_recipes(request):
 # holiday recipes
 def mothers_day_recipes(request):
 
-    recipes = Recipe.objects.filter(category="Mothers Day")
+    recipes = Recipe.objects.filter(subcategory="Mothers Day")
 
     return render(request, "recipe_category.html", {
         "title": "Mother's Day Recipes",
@@ -307,7 +299,7 @@ def mothers_day_recipes(request):
 
 def new_year_recipes(request):
 
-    recipes = Recipe.objects.filter(category="New Year")
+    recipes = Recipe.objects.filter(subcategory="New Year")
 
     return render(request, "recipe_category.html", {
         "title": "New Year Recipes",

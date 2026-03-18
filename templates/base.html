@@ -61,13 +61,13 @@
                     </li>
 
                     <li>
-                        <a class="dropdown-item" href="{% url 'dessert_recipes' %}">
+                        <a class="dropdown-item" href="{% url 'category_recipes' 'dessert' %}">
                         Dessert
                         </a>
                     </li>
 
                     <li>
-                        <a class="dropdown-item" href="{% url 'drink_recipes' %}">
+                        <a class="dropdown-item" href="{% url 'category_recipes' 'drinks' %}">
                         Drinks
                         </a>
                     </li>
@@ -86,13 +86,13 @@
                 <ul class="dropdown-menu">
 
                 <li>
-                    <a class="dropdown-item" href="{% url 'keto_recipes' %}">
+                    <a class="dropdown-item" href="{% url 'category_recipes' 'keto' %}">
                     Keto
                     </a>
                 </li>
 
                 <li>
-                    <a class="dropdown-item" href="{% url 'vegetarian_recipes' %}">
+                    <a class="dropdown-item" href="{% url 'category_recipes' 'vegetarian' %}">
                     Vegetarian
                     </a>
                 </li>
@@ -111,13 +111,13 @@
                 <ul class="dropdown-menu">
 
                     <li>
-                        <a class="dropdown-item" href="{% url 'mothers_day_recipes' %}">
+                        <a class="dropdown-item" href="{% url 'category_recipes' 'mothers-day' %}">
                         Mother's Day
                         </a>
                     </li>
 
                     <li>
-                        <a class="dropdown-item" href="{% url 'new_year_recipes' %}">
+                        <a class="dropdown-item" href="{% url 'category_recipes' 'new-year' %}">
                         New Year
                         </a>
                     </li>
@@ -219,6 +219,19 @@
 
 <div class="container mt-4">
 
+{% if messages %}
+<div class="container mt-3">
+
+    {% for message in messages %}
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+
+</div>
+{% endif %}
+
 {% block content %}
 {% endblock %}
 
@@ -241,7 +254,7 @@
 <a href="https://github.com/XavvyGabby" class="text-white me-3" target="_blank">Github</a>
 <a href="https://www.linkedin.com/in/xander-gabriel-salamat-4b6178379/" class="text-white me-3" target="_blank">LinkedIn</a>
 
-<p>&copy; 2024 Recipe Haven. All rights reserved.</p>
+<p>&copy; 2026 Recipe Haven. All rights reserved.</p>
 
 
 </div>
