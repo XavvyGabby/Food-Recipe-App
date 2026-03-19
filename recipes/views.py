@@ -10,10 +10,20 @@ from .models import Recipe
 # Create your views here.
 def home(request):
 
-    recipes = Recipe.objects.all()
+    category_data = []
+
+    for category, _ in Recipe.CATEGORY_CHOICES:
+
+        recipes = Recipe.objects.filter(category=category)
+
+        if recipes.exists():
+            category_data.append({
+                "name": category,
+                "recipes": recipes
+            })
 
     return render(request, "home.html", {
-        "recipes": recipes
+        "categories": category_data
     }) 
 
 # Register funtions

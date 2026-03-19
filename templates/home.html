@@ -1,31 +1,127 @@
 {% extends 'base.html' %}
-
+{% load static %}
 {% block content %}
+<!-- 🎥 Chef's Special Video Section -->
+<div class="container mt-5">
 
+    <h2 class="text-center mb-4">Chef's Special:</h2>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <!-- Video container -->
+            <div class="card shadow">
+
+                <div class="card-body p-0">
+
+                    <!-- Replace video path with your static file -->
+                    <video autoplay muted loop class="w-100 rounded" >
+                        <source src="{% static 'video/ChefCooking.mp4' %}" type="video/mp4">
+                    </video>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 💬 Community Feedback Section -->
+<div class="container mt-5 mb-5">
+
+    <h2 class="text-center mb-4">💬 What Our Community Says</h2>
+
+    <div class="row">
+
+        <!-- Comment 1 -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p>"This site made cooking so easy! I finally nailed my first pasta dish."</p>
+                    <h6 class="text-end">— Alex</h6>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comment 2 -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p>"The recipes are super clear and beginner-friendly. Love it!"</p>
+                    <h6 class="text-end">— Maria</h6>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comment 3 -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p>"Bookmark feature is a lifesaver. I keep all my favorites here."</p>
+                    <h6 class="text-end">— Jordan</h6>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<!-- Recipe Showcase Section (Carousel) -->
 <section class="recipe-showcase">
 
-<h2 class="text-center mb-4">Recipes of the Month</h2>
+<h2 class="text-center mb-4">Recipes we have:</h2>
 
 <div class="carousel-wrapper">
 
 <button class="arrow left" onclick="moveCarousel(-1)">&#8592;</button>
 
-<div class="carousel-track">
 
 {% for recipe in recipes %}
 
-<div class="carousel-card"
-     data-name="{{ recipe.name }}"
-     data-chef="{{ recipe.author.username }}"
-     data-ingredients="{{ recipe.ingredients }}"
-     data-instructions="{{ recipe.instructions }}"
-     data-image="{{ recipe.image.url }}">
+<div class="carousel-track">
 
-<img src="{{ recipe.image.url }}">
+    <!-- Loop through each CATEGORY -->
+    {% for category, recipes_in_category in category_map.items %}
+
+        <!-- Loop through recipes inside that category -->
+        {% for recipe in recipes_in_category %}
+
+        <div class="carousel-card"
+             data-name="{{ recipe.name }}"
+             data-chef="{{ recipe.author.username }}"
+             data-category="{{ recipe.category }}"
+             data-subcategory="{{ recipe.subcategory }}"
+             data-ingredients="{{ recipe.ingredients }}"
+             data-instructions="{{ recipe.instructions }}"
+             data-image="{{ recipe.image.url }}">
+
+            <img src="{{ recipe.image.url }}">
+
+            <!-- 🔥 CATEGORY BADGE -->
+            <div class="category-badge">
+                {{ recipe.subcategory }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% endfor %}
 
 </div>
 
 {% endfor %}
+
+
+
+</div>
+
+
+
 
 </div>
 
@@ -42,17 +138,19 @@
 <p id="recipe-chef"></p>
 
 <h5>Ingredients</h5>
-<p id="recipe-ingredients"></p>
+<p id="recipe-ingredients" class="truncate"></p>
+<button class="see-more-btn" onclick="toggleText('ingredients')">See more...</button>
 
 <h5>Instructions</h5>
-<p id="recipe-instructions"></p>
+<p id="recipe-instructions" class="truncate"></p>
+<button class="see-more-btn" onclick="toggleText('instructions')">See more...</button>
 
 </div>
 
 </section>
 
 <script>
-
+console.log("Cards found:", document.querySelectorAll(".carousel-card").length)
 document.addEventListener("DOMContentLoaded", function(){
 
 let currentIndex = 0
@@ -64,37 +162,63 @@ cards.forEach(card=>{
 card.className = "carousel-card"
 })
 
-cards.forEach((card,i)=>{
+cards.forEach((card,i)=>
+{
 
-let offset = i - currentIndex
+     let offset = i - currentIndex
 
-if(offset === 0){
-card.classList.add("card-center")
-}
-else if(offset === -1){
-card.classList.add("card-left")
-}
-else if(offset === 1){
-card.classList.add("card-right")
-}
-else if(offset === -2){
-card.classList.add("card-left-far")
-}
-else if(offset === 2){
-card.classList.add("card-right-far")
-}
-else{
-card.classList.add("card-hidden")
-}
+     if(offset === 0){
+     card.classList.add("card-center")
+     }
+     else if(offset === -1){
+     card.classList.add("card-left")
+     }
+     else if(offset === 1){
+     card.classList.add("card-right")
+     }
+     else if(offset === -2){
+     card.classList.add("card-left-far")
+     }
+     else if(offset === 2){
+     card.classList.add("card-right-far")
+     }
+     else{
+     card.classList.add("card-hidden")
+     }
 
-})
+     // Call it after setting text
+     toggleButtonVisibility(ingredientsEl)
+     toggleButtonVisibility(instructionsEl)
+
+}
+)
 
 const active = cards[currentIndex]
 
 document.getElementById("recipe-name").innerText = active.dataset.name
 document.getElementById("recipe-chef").innerText = "Chef: " + active.dataset.chef
-document.getElementById("recipe-ingredients").innerText = active.dataset.ingredients
-document.getElementById("recipe-instructions").innerText = active.dataset.instructions
+const ingredientsEl = document.getElementById("recipe-ingredients")
+const instructionsEl = document.getElementById("recipe-instructions")
+
+// Set content
+ingredientsEl.innerText = active.dataset.ingredients
+instructionsEl.innerText = active.dataset.instructions
+
+// 🔥 FORCE RESET (this is the fix)
+ingredientsEl.classList.remove("expanded")
+instructionsEl.classList.remove("expanded")
+
+// Trick browser to reflow (VERY IMPORTANT)
+void ingredientsEl.offsetHeight
+void instructionsEl.offsetHeight
+
+// Reapply truncate class cleanly
+ingredientsEl.classList.add("truncate")
+instructionsEl.classList.add("truncate")
+
+// Reset button text
+ingredientsEl.nextElementSibling.innerText = "See more..."
+instructionsEl.nextElementSibling.innerText = "See more..."
 
 }
 
@@ -117,6 +241,34 @@ updateCarousel()
 updateCarousel()
 
 })
+
+</script>
+
+<!-- See More Toggle Script -->
+<script>
+     function toggleText(type) {
+     const text = document.getElementById(`recipe-${type}`);
+     const btn = text.nextElementSibling;
+
+     text.classList.toggle("expanded");
+
+     if (text.classList.contains("expanded")) {
+          btn.innerText = "Show less ↑";
+     } else {
+          btn.innerText = "See more ↓";
+     }
+     }
+
+     function toggleButtonVisibility(el) {
+     const btn = el.nextElementSibling
+
+    if (el.scrollHeight <= 80) {
+        btn.style.display = "none"
+    } else {
+        btn.style.display = "inline"
+    }
+}
+
 
 </script>
 

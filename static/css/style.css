@@ -25,11 +25,6 @@ margin-top:40px;
 }
 
 .carousel-track{
-/*display:flex;
-align-items:center;
-justify-content:center;
-gap:30px;
-overflow:hidden;*/
 position: relative;
 width: 1100px; /* 3 cards * 240px + 2 gaps * 30px */
 height: 300px; /* same as card height */
@@ -47,6 +42,7 @@ height: 300px; /* same as card height */
     transform: scale(0.8);
     transition: all 0.5s ease;
     box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    border: 2px solid red; /* <-- for debugging */
 }
 
 .carousel-card img {
@@ -128,6 +124,66 @@ pointer-events:none;
     box-shadow: 0 10px 12px rgba(0,0,0,0.1);
 }
 
+.category-label {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #555;
+    background: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* "See more..." styling */
+
+/* Truncated text (collapsed state) */
+/* Truncated text (collapsed state) */
+.truncate {
+    max-height: 80px;
+    overflow: hidden;
+    display: block;
+    position: relative;
+}
+
+/* Expanded state */
+.truncate.expanded {
+    max-height: none ; /* Expand to fit all content */
+}
+
+/* Fade effect at bottom */
+.truncate::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), white);
+}
+
+/* Remove fade when expanded */
+.truncate.expanded::after {
+    display: none;
+}
+
+/* Button styling */
+.see-more-btn {
+    border: none;
+    background: none;
+    color: #0d6efd;
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.see-more-btn:hover {
+    text-decoration: underline;
+}
+
 /* Expanding search input */
 
 .search-input {
@@ -175,3 +231,15 @@ pointer-events:none;
     border-top-right-radius: 10px;
 }
 
+/* 🎥 Video section polish */
+video {
+    border-radius: 10px;
+    max-height: 450px;
+    object-fit: cover;
+}
+
+/* 💬 Feedback cards hover effect */
+.card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s ease;
+}
