@@ -272,3 +272,98 @@ video {
     transform: translateY(-5px);
     transition: 0.3s ease;
 }
+
+/* PROFILE PAGE */
+
+.profile-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.profile-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    margin: 30px 0 15px;
+}
+
+/* GRID (3 per row) */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* CARD DESIGN */
+.recipe-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* IMAGE */
+.card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* CONTENT */
+.card-content {
+    padding: 15px;
+}
+
+.card-content h5 {
+    margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.card-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* BUTTON ANIMATION */
+.card-buttons .btn {
+    transition: all 0.25s ease;
+}
+
+.card-buttons .btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ADD BUTTON */
+.add-btn-wrapper {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.add-btn {
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .recipe-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+}

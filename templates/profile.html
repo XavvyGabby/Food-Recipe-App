@@ -2,64 +2,76 @@
 
 {% block content %}
 
-<h2>{{ user.username }}'s Profile</h2>
+<div class="profile-container">
 
-<hr>
+    <h2 class="profile-title">{{ user.username }}'s Profile</h2>
 
-<a href="{% url 'add_recipe' %}" class="btn btn-success">
-Add Recipe
-</a>
+    <div class="add-btn-wrapper">
+        <a href="{% url 'add_recipe' %}" class="btn btn-success add-btn">
+            + Add Recipe
+        </a>
+    </div>
 
-<hr>
+    <hr>
 
-<h3>Your Recipes</h3>
+    <!-- YOUR RECIPES -->
+    <h3 class="section-title">Your Recipes</h3>
 
-{% for recipe in user_recipes %}
+    <div class="recipe-grid">
 
-<div>
+        {% for recipe in user_recipes %}
+        <div class="recipe-card">
 
-<h4>{{ recipe.name }}</h4>
+            {% if recipe.image %}
+                <img src="{{ recipe.image.url }}" class="card-img">
+            {% endif %}
 
-<a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-primary btn-sm">
-View
-</a>
+            <div class="card-content">
+                <h5>{{ recipe.name }}</h5>
 
-<a href="{% url 'edit_recipe' recipe.id %}" class="btn btn-warning btn-sm">
-Edit
-</a>
+                <div class="card-buttons">
+                    <a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-primary btn-sm">View</a>
+                    <a href="{% url 'edit_recipe' recipe.id %}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="{% url 'delete_recipe' recipe.id %}" class="btn btn-danger btn-sm">Delete</a>
+                </div>
+            </div>
 
-<a href="{% url 'delete_recipe' recipe.id %}" class="btn btn-danger btn-sm">
-Delete
-</a>
+        </div>
+        {% empty %}
+        <p>You haven't posted any recipes yet.</p>
+        {% endfor %}
+
+    </div>
+
+    <hr>
+
+    <!-- SAVED RECIPES -->
+    <h3 class="section-title">Saved Recipes</h3>
+
+    <div class="recipe-grid">
+
+        {% for recipe in saved_recipes %}
+        <div class="recipe-card">
+
+            {% if recipe.image %}
+                <img src="{{ recipe.image.url }}" class="card-img">
+            {% endif %}
+
+            <div class="card-content">
+                <h5>{{ recipe.name }}</h5>
+
+                <div class="card-buttons">
+                    <a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-primary btn-sm">View</a>
+                </div>
+            </div>
+
+        </div>
+        {% empty %}
+        <p>No bookmarked recipes yet.</p>
+        {% endfor %}
+
+    </div>
 
 </div>
-
-{% empty %}
-
-<p>You haven't posted any recipes yet.</p>
-
-{% endfor %}
-
-<hr>
-
-<h3>Saved Recipes</h3>
-
-{% for recipe in saved_recipes %}
-
-<div>
-
-<h4>{{ recipe.name }}</h4>
-
-<a href="{% url 'recipe_detail' recipe.id %}">
-View
-</a>
-
-</div>
-
-{% empty %}
-
-<p>No bookmarked recipes yet.</p>
-
-{% endfor %}
 
 {% endblock %}
