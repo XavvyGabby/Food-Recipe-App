@@ -6,6 +6,8 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q, Case, IntegerField, When
 from .models import Recipe
+from django.contrib.auth import login
+
 
 # Create your views here.
 def home(request):
@@ -30,8 +32,14 @@ def register(request):
 
         # check if valid
         if form.is_valid():
-            form.save()  # saves new user
-            return redirect("login")  # send user to login page
+
+            user = form.save()  # ✅ save user
+
+            # 🔥 AUTO-LOGIN USER
+            login(request, user)
+
+            # 🚀 REDIRECT TO HOME (or "profile" if you prefer)
+            return redirect("home")
 
     else:
         form = UserCreationForm()
