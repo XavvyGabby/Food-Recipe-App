@@ -4,7 +4,7 @@ from recipes.forms import RecipeForm
 from recipes.models import Recipe
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
-from django.db.models import Q
+from django.db.models import Q, Case, IntegerField, When
 from .models import Recipe
 
 # Create your views here.
@@ -77,18 +77,24 @@ def bookmarked_recipes(request):
 def search_recipes(request):
 
     query = request.GET.get("q")
-
     recipes = []
 
     if query:
 
-        # search recipe name, ingredients, instructions and chef username
         recipes = Recipe.objects.filter(
             Q(name__icontains=query) |
-            Q(ingredients__icontains=query) |
-            Q(instructions__icontains=query) |
-            Q(author__username__icontains=query)
-        )
+            Q(author__username__icontains=query) 
+        ).annotate(
+            # 🎯 PRIORITY SYSTEM
+            priority=Case(
+                When(name__icontains=query, then=3),          # highest priority
+                When(author__username__icontains=query, then=2),
+                When(ingredients__icontains=query, then=1),
+                When(instructions__icontains=query, then=0),  # lowest
+                default=0,
+                output_field=IntegerField(),
+            )
+        ).order_by('-priority')  # 🔥 sort by best match first
 
     return render(
         request,

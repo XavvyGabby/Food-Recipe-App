@@ -250,6 +250,14 @@ pointer-events:none;
     color: #ffc107;
 }
 
+.no-results img {
+    transition: transform 0.3s ease;
+}
+
+.no-results img:hover {
+    transform: scale(1.05);
+}
+
 /* Make all recipe images consistent */
 
 .recipe-img {
