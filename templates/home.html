@@ -75,57 +75,37 @@
 
 <h2 class="text-center mb-4">Recipes we have:</h2>
 
-<div class="carousel-wrapper">
+     <div class="carousel-wrapper">
 
-<button class="arrow left" onclick="moveCarousel(-1)">&#8592;</button>
+          <button class="arrow left" onclick="moveCarousel(-1)">&#8592;</button>
 
 
-{% for recipe in recipes %}
+          <div class="carousel-track">
+               
+               {% for recipe in recipes %}
 
-<div class="carousel-track">
+               <div class="carousel-card"
+                    data-name="{{ recipe.name }}"
+                    data-chef="{{ recipe.author.username }}"
+                    data-ingredients="{{ recipe.ingredients }}"
+                    data-instructions="{{ recipe.instructions }}"
+                    data-image="{{ recipe.image.url }}"
+                    data-category="{{ recipe.category }}">
 
-    <!-- Loop through each CATEGORY -->
-    {% for category, recipes_in_category in category_map.items %}
+               <img src="{{ recipe.image.url }}">
 
-        <!-- Loop through recipes inside that category -->
-        {% for recipe in recipes_in_category %}
+               </div>
 
-        <div class="carousel-card"
-             data-name="{{ recipe.name }}"
-             data-chef="{{ recipe.author.username }}"
-             data-category="{{ recipe.category }}"
-             data-subcategory="{{ recipe.subcategory }}"
-             data-ingredients="{{ recipe.ingredients }}"
-             data-instructions="{{ recipe.instructions }}"
-             data-image="{{ recipe.image.url }}">
 
-            <img src="{{ recipe.image.url }}">
+               {% endfor %}
 
-            <!-- 🔥 CATEGORY BADGE -->
-            <div class="category-badge">
-                {{ recipe.subcategory }}
-            </div>
+          </div>
+          <button class="arrow right" onclick="moveCarousel(1)">&#8594;</button>
 
-        </div>
-
-        {% endfor %}
-
-    {% endfor %}
+     </div>
 
 </div>
 
-{% endfor %}
-
-
-
-</div>
-
-
-
-
-</div>
-
-<button class="arrow right" onclick="moveCarousel(1)">&#8594;</button>
 
 </div>
 
@@ -158,6 +138,7 @@ const cards = document.querySelectorAll(".carousel-card")
 
 function updateCarousel(){
 
+
 cards.forEach(card=>{
 card.className = "carousel-card"
 })
@@ -186,9 +167,7 @@ cards.forEach((card,i)=>
      card.classList.add("card-hidden")
      }
 
-     // Call it after setting text
-     toggleButtonVisibility(ingredientsEl)
-     toggleButtonVisibility(instructionsEl)
+     
 
 }
 )
@@ -215,6 +194,10 @@ void instructionsEl.offsetHeight
 // Reapply truncate class cleanly
 ingredientsEl.classList.add("truncate")
 instructionsEl.classList.add("truncate")
+
+// AFTER setting text content
+toggleButtonVisibility(ingredientsEl)
+toggleButtonVisibility(instructionsEl)
 
 // Reset button text
 ingredientsEl.nextElementSibling.innerText = "See more..."
