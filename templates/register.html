@@ -1,17 +1,67 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
 
-<h2>Create Account</h2>
+<div class="login-page">
 
-<form method="post">
-    {% csrf_token %}
+    <!-- Background -->
+    <img src="{% static 'images/login_bg.jpg' %}" class="login-bg">
 
-    <!-- Django user creation form -->
-    {{ form.as_p }}
+    <div class="login-overlay"></div>
 
-    <button type="submit">Register</button>
+    <!-- Register Card -->
+    <div class="login-card">
 
-</form>
+        <h2 class="login-title">Create Account 🧑‍🍳</h2>
+
+        <!-- ERRORS -->
+        {% if form.errors %}
+        <div class="error-box">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Username:</label>
+                {{ form.username }}
+            </div>
+
+            <div class="form-group">
+                <label>Password:</label>
+                {{ form.password1 }}
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password:</label>
+                {{ form.password2 }}
+            </div>
+
+            <button type="submit" class="login-btn">
+                Welcome to Heated Haven! 🍳
+            </button>
+
+        </form>
+
+        <!-- LOGIN LINK -->
+        <p class="register-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+
+    </div>
+
+</div>
 
 {% endblock %}
